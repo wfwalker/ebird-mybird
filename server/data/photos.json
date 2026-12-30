@@ -103,8 +103,8 @@
   {
     "Location": "Palo Alto Duck Pond",
     "Date": "2002-05-05",
-    "Scientific Name": "Numenius phaeopus",
-    "Common Name": "Whimbrel",
+    "Scientific Name": "Numenius hudsonicus",
+    "Common Name": "Hudsonian Whimbrel",
     "Filename": "2002-05-05-whimbr.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -587,8 +587,8 @@
   {
     "Location": "Shoreline Park--Shoreline Lake area",
     "Date": "2004-01-12",
-    "Scientific Name": "Tringa semipalmata",
-    "Common Name": "Willet",
+    "Scientific Name": "Tringa inornata",
+    "Common Name": "Prairie Willet",
     "Filename": "2004-01-12-willet.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -938,8 +938,8 @@
   {
     "Location": "Don Edwards Center",
     "Date": "2004-04-10",
-    "Scientific Name": "Cistothorus palustris",
-    "Common Name": "Marsh Wren",
+    "Scientific Name": "Cistothorus paludicola",
+    "Common Name": "Western Marsh Wren",
     "Filename": "2004-04-10-marwre.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -3288,7 +3288,7 @@
   {
     "Location": "Quaking Aspen Meadow",
     "Date": "2005-06-26",
-    "Scientific Name": "Dryobates albolarvatus",
+    "Scientific Name": "Leuconotopicus albolarvatus",
     "Common Name": "White-headed Woodpecker",
     "Filename": "2005-06-26-whhwoo.jpg",
     "County": "Tulare",
@@ -3396,8 +3396,8 @@
   {
     "Location": "Hayward Regional Shoreline",
     "Date": "2005-08-31",
-    "Scientific Name": "Tringa semipalmata",
-    "Common Name": "Willet",
+    "Scientific Name": "Tringa inornata",
+    "Common Name": "Prairie Willet",
     "Filename": "2005-08-31-willet.jpg",
     "County": "Alameda",
     "State/Province": "US-CA"
@@ -3477,8 +3477,8 @@
   {
     "Location": "Bodega Bay",
     "Date": "2005-09-24",
-    "Scientific Name": "Setophaga petechia",
-    "Common Name": "Yellow Warbler",
+    "Scientific Name": "Setophaga aestiva",
+    "Common Name": "Northern Yellow Warbler",
     "Filename": "2005-09-24-yelwar.jpg",
     "County": "Marin",
     "State/Province": "US-CA"
@@ -3567,8 +3567,8 @@
   {
     "Location": "Charleston Slough",
     "Date": "2005-10-12",
-    "Scientific Name": "Cistothorus palustris",
-    "Common Name": "Marsh Wren",
+    "Scientific Name": "Cistothorus paludicola",
+    "Common Name": "Western Marsh Wren",
     "Filename": "2005-10-12-marwre.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -3783,8 +3783,8 @@
   {
     "Location": "Charleston Slough",
     "Date": "2005-12-07",
-    "Scientific Name": "Tringa semipalmata",
-    "Common Name": "Willet",
+    "Scientific Name": "Tringa inornata",
+    "Common Name": "Prairie Willet",
     "Filename": "2005-12-07-willet.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -3972,8 +3972,8 @@
   {
     "Location": "Donald M. Somers Water Pollution Control Plant",
     "Date": "2005-12-14",
-    "Scientific Name": "Cistothorus palustris",
-    "Common Name": "Marsh Wren",
+    "Scientific Name": "Cistothorus paludicola",
+    "Common Name": "Western Marsh Wren",
     "Filename": "2005-12-14-marwre.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -4188,8 +4188,8 @@
   {
     "Location": "Santa Cruz",
     "Date": "2006-04-28",
-    "Scientific Name": "Vireo gilvus",
-    "Common Name": "Warbling Vireo",
+    "Scientific Name": "Vireo swainsoni",
+    "Common Name": "Western Warbling Vireo",
     "Filename": "2006-04-28-warvir.jpg",
     "County": "Santa Cruz",
     "State/Province": "US-CA"
@@ -4701,7 +4701,7 @@
   {
     "Location": "Yuba Pass",
     "Date": "2007-06-13",
-    "Scientific Name": "Coccothraustes vespertinus",
+    "Scientific Name": "Hesperiphona vespertina",
     "Common Name": "Evening Grosbeak",
     "Filename": "2007-06-13-evegro.jpg",
     "County": "Sierra",
@@ -5106,8 +5106,8 @@
   {
     "Location": "Palo Alto Duck Pond",
     "Date": "2007-10-10",
-    "Scientific Name": "Setophaga petechia",
-    "Common Name": "Yellow Warbler",
+    "Scientific Name": "Setophaga aestiva",
+    "Common Name": "Northern Yellow Warbler",
     "Filename": "2007-10-10-yelwar.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -5529,8 +5529,8 @@
   {
     "Location": "Moss Landing State Beach",
     "Date": "2008-07-12",
-    "Scientific Name": "Numenius phaeopus",
-    "Common Name": "Whimbrel",
+    "Scientific Name": "Numenius hudsonicus",
+    "Common Name": "Hudsonian Whimbrel",
     "Filename": "2008-07-12-whimbr.jpg",
     "County": "Monterey",
     "State/Province": "US-CA"
@@ -5547,8 +5547,8 @@
   {
     "Location": "Moss Landing State Beach",
     "Date": "2008-07-12",
-    "Scientific Name": "Tringa semipalmata",
-    "Common Name": "Willet",
+    "Scientific Name": "Tringa inornata",
+    "Common Name": "Prairie Willet",
     "Filename": "2008-07-12-willet.jpg",
     "County": "Monterey",
     "State/Province": "US-CA"
@@ -5970,8 +5970,8 @@
   {
     "Location": "Stevens Creek County Park (please use a more specific hotspot where possible)",
     "Date": "2009-05-21",
-    "Scientific Name": "Vireo gilvus",
-    "Common Name": "Warbling Vireo",
+    "Scientific Name": "Vireo swainsoni",
+    "Common Name": "Western Warbling Vireo",
     "Filename": "2009-05-21-warvir-7v5z9986.jpg",
     "County": "Santa Clara",
     "State/Province": "US-CA"
@@ -6168,7 +6168,7 @@
   {
     "Location": "Mount Madonna County Park",
     "Date": "2010-03-27",
-    "Scientific Name": "Troglodytes pacificus",
+    "Scientific Name": "Nannus pacificus",
     "Common Name": "Pacific Wren",
     "Filename": "2010-03-27-winwre-7v5z7870.jpg",
     "County": "Santa Clara",
@@ -6294,7 +6294,7 @@
   {
     "Location": "Wasilla and Palmer",
     "Date": "2010-06-06",
-    "Scientific Name": "Acanthis flammea flammea/rostrata/islandica",
+    "Scientific Name": "Acanthis flammea flammea/rostrata",
     "Common Name": "Redpoll (Common)",
     "Filename": "2010-06-06-comrdp-7v5z0033.jpg",
     "County": "Matanuska-Susitna",
@@ -6879,8 +6879,8 @@
   {
     "Location": "Teller Road",
     "Date": "2010-06-08",
-    "Scientific Name": "Setophaga petechia",
-    "Common Name": "Yellow Warbler",
+    "Scientific Name": "Setophaga aestiva",
+    "Common Name": "Northern Yellow Warbler",
     "Filename": "2010-06-08-yelwar-7v5z0921.jpg",
     "County": "Nome",
     "State/Province": "US-AK"
@@ -7176,7 +7176,7 @@
   {
     "Location": "Portal-Paradise Road",
     "Date": "2010-08-12",
-    "Scientific Name": "Dryobates arizonae",
+    "Scientific Name": "Leuconotopicus arizonae",
     "Common Name": "Arizona Woodpecker",
     "Filename": "2010-08-12-strwoo-7v5z4842.jpg",
     "County": "Cochise",
@@ -7240,7 +7240,7 @@
     "Location": "Cave Creek Canyon--South Fork",
     "Date": "2010-08-11",
     "Scientific Name": "Myioborus pictus",
-    "Common Name": "Painted Redstart",
+    "Common Name": "Painted Whitestart",
     "Filename": "2010-08-11-paired-7v5z4271.jpg",
     "County": "Cochise",
     "State/Province": "US-AZ"
@@ -7572,8 +7572,8 @@
   {
     "Location": "Coyote Hills Regional Park",
     "Date": "2011-05-15",
-    "Scientific Name": "Vireo gilvus",
-    "Common Name": "Warbling Vireo",
+    "Scientific Name": "Vireo swainsoni",
+    "Common Name": "Western Warbling Vireo",
     "Filename": "2011-05-15-warvir-7v5z8611.jpg",
     "County": "Alameda",
     "State/Province": "US-CA"
@@ -7626,7 +7626,7 @@
   {
     "Location": "Stevens Creek County Park (please use a more specific hotspot where possible)",
     "Date": "2011-03-13",
-    "Scientific Name": "Dryobates villosus",
+    "Scientific Name": "Leuconotopicus villosus",
     "Common Name": "Hairy Woodpecker",
     "Filename": "2011-03-13-haiwoo-7v5z6180.jpg",
     "County": "Santa Clara",
@@ -8931,7 +8931,7 @@
   {
     "Location": "Rousay",
     "Date": "2013-06-24",
-    "Scientific Name": "Troglodytes troglodytes",
+    "Scientific Name": "Nannus troglodytes",
     "Common Name": "Eurasian Wren",
     "Filename": "2013-06-24-troglodytes_troglodytes-_m6c0284.jpg",
     "County": "Orkney Islands",
@@ -9013,7 +9013,7 @@
     "Location": "Alajuela",
     "Date": "2012-02-21",
     "Scientific Name": "Piaya cayana",
-    "Common Name": "Squirrel Cuckoo",
+    "Common Name": "Common Squirrel-Cuckoo",
     "Filename": "2012-02-21-piaya_cayana-7v5z1438.jpg",
     "County": "",
     "State/Province": "CR-A"
@@ -9057,8 +9057,8 @@
   {
     "Location": "Tárcoles--Tour en Bote",
     "Date": "2012-02-23",
-    "Scientific Name": "Numenius phaeopus",
-    "Common Name": "Whimbrel",
+    "Scientific Name": "Numenius hudsonicus",
+    "Common Name": "Hudsonian Whimbrel",
     "Filename": "2012-02-23-whimbr-7v5z3278.jpg",
     "County": "",
     "State/Province": "CR-P"
@@ -9274,7 +9274,7 @@
     "Location": "Isla Fernandina--Punta Espinoza",
     "Date": "2013-12-21",
     "Scientific Name": "Setophaga petechia",
-    "Common Name": "Yellow Warbler",
+    "Common Name": "Mangrove Yellow Warbler",
     "Filename": "2013-12-21-yelwar-_m6c6523.jpg",
     "County": "",
     "State/Province": "EC-W"
@@ -9643,7 +9643,7 @@
     "Location": "Asa Wright Nature Center",
     "Date": "2014-01-21",
     "Scientific Name": "Trogon violaceus",
-    "Common Name": "Guianan Trogon",
+    "Common Name": "Guianan Violaceous Trogon",
     "Filename": "2014-01-21-trogon_violaceus-dm6c3628.jpg",
     "County": "",
     "State/Province": "TT-TUP"
@@ -9859,7 +9859,7 @@
     "Date": "2012-02-29",
     "Location": "PN Braulio Carrillo (Localidad General)",
     "Scientific Name": "Trogon tenellus",
-    "Common Name": "Northern Black-throated Trogon",
+    "Common Name": "Graceful Black-throated Trogon",
     "Filename": "2012-02-29-trogon-rufus-7V5Z7098.jpg",
     "County": "",
     "State/Province": "CR-SJ"
@@ -10398,8 +10398,8 @@
   {
     "Date": "2014-01-16",
     "Location": "Asa Wright Nature Center",
-    "Scientific Name": "Turdus albicollis",
-    "Common Name": "White-necked Thrush",
+    "Scientific Name": "Turdus phaeopygus",
+    "Common Name": "Gray-flanked Thrush",
     "Filename": "2014-01-16-turdus-albicollis-DM6C0549.jpg",
     "County": "",
     "State/Province": "TT-TUP"
@@ -10597,7 +10597,7 @@
     "Date": "2013-12-30",
     "Location": "Cabañas San Isidro",
     "Scientific Name": "Myioborus melanocephalus",
-    "Common Name": "Spectacled Redstart",
+    "Common Name": "Spectacled Whitestart",
     "Filename": "2013-12-30-myioborus-melanocephalus-_O5C6191.jpg",
     "County": "",
     "State/Province": "EC-N"
@@ -10632,8 +10632,8 @@
   {
     "Date": "2014-01-18",
     "Location": "10.4310x-61.0321 - Jan 18, 2014, 1:34 PM",
-    "Scientific Name": "Camptostoma obsoletum",
-    "Common Name": "Southern Beardless-Tyrannulet",
+    "Scientific Name": "Camptostoma pusillum",
+    "Common Name": "Venezuelan Beardless-Tyrannulet",
     "Filename": "2014-01-18-camptostoma-obsoletum-DM6C1840.jpg",
     "County": "",
     "State/Province": "TT-RCM"
@@ -10776,7 +10776,7 @@
   {
     "Date": "2017-06-03",
     "Location": "Sequoia NF--Holey Meadow Campground",
-    "Scientific Name": "Troglodytes pacificus",
+    "Scientific Name": "Nannus pacificus",
     "Common Name": "Pacific Wren",
     "Filename": "2017-06-03-troglodytes-pacificus-0L5A1343.jpg",
     "County": "Tulare",
@@ -10867,7 +10867,7 @@
     "Date": "2015-12-21",
     "Location": "Crooked Tree Village",
     "Scientific Name": "Piaya cayana",
-    "Common Name": "Squirrel Cuckoo",
+    "Common Name": "Common Squirrel-Cuckoo",
     "Filename": "2015-12-21-piaya-cayana-6P5A4626.jpg",
     "County": "",
     "State/Province": "BZ-BZ"
@@ -10884,7 +10884,7 @@
   {
     "Date": "2012-02-26",
     "Location": "PN Los Quetzales",
-    "Scientific Name": "Thryorchilus browni",
+    "Scientific Name": "Troglodytes browni",
     "Common Name": "Timberline Wren",
     "Filename": "2012-02-26-thryorchilus-browni-7V5Z5202.jpg",
     "County": "",
@@ -10921,7 +10921,7 @@
     "Date": "2014-01-19",
     "Location": "Asa Wright Nature Center",
     "Scientific Name": "Piaya cayana",
-    "Common Name": "Squirrel Cuckoo",
+    "Common Name": "Common Squirrel-Cuckoo",
     "Filename": "2014-01-19-piaya-cayana-DM6C2402.jpg",
     "County": "",
     "State/Province": "TT-TUP"
@@ -11290,7 +11290,7 @@
     "Date": "2015-12-20",
     "Location": "Guinea Grass Rd - 18.026x-88.563 - Dec 20, 2015 4:01 PM",
     "Scientific Name": "Trogon caligatus",
-    "Common Name": "Gartered Trogon",
+    "Common Name": "Gartered Violaceous Trogon",
     "Filename": "2015-12-20-trogon-caligatus-6P5A3368.jpg",
     "County": "",
     "State/Province": "BZ-OW"
@@ -11721,8 +11721,8 @@
   {
     "Date": "2017-11-04",
     "Location": "MLK Jr. Regional Shoreline--Arrowhead Marsh",
-    "Scientific Name": "Tringa semipalmata",
-    "Common Name": "Willet",
+    "Scientific Name": "Tringa inornata",
+    "Common Name": "Prairie Willet",
     "Filename": "2017-11-04-tringa-semipalmata-0L5A4405.jpg",
     "County": "Alameda",
     "State/Province": "US-CA"
@@ -12054,8 +12054,8 @@
   {
     "Date": "2022-11-16",
     "Location": "Leith Harbour",
-    "Scientific Name": "Leucocarbo georgianus",
-    "Common Name": "South Georgia Shag",
+    "Scientific Name": "Leucocarbo atriceps georgianus",
+    "Common Name": "Imperial Cormorant (South Georgia)",
     "Filename": "2022-11-16-leucocarbo-georgianus-IZ2A9235.jpg",
     "County": null,
     "State/Province": "GS-"

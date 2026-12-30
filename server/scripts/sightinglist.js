@@ -35,7 +35,7 @@ var gFamilies = []
 var gEBirdAll = []
 var gLocationInfo = {}
 
-const eBirdAllFilename = 'server/data/eBird_taxonomy_v2025.csv'
+const eBirdAllFilename = 'server/data/eBird_Taxonomy_v2026-october-2026.csv'
 
 function convertDate (inDate) {
   var tmp = new Date(inDate)
@@ -114,7 +114,11 @@ class SightingList {
 
     gEBirdAll = papaParse.parse(fileBytes, {
       header: true,
-      dynamicTyping: true
+      dynamicTyping: true,
+      skipEmptyLines: true,
+      transformHeader: function (header) {
+        return header.trim().toUpperCase()
+      }
     })
 
     logger.debug('parsed ebird all', gEBirdAll.data.length)
