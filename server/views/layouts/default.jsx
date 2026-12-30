@@ -109,8 +109,8 @@ class DefaultLayout extends React.Component {
               <div className="bw-lightbox-footer">
                 <div id="bw-lightbox-meta" className="bw-lightbox-meta"></div>
                 <div className="bw-lightbox-links">
-                  <a id="bw-lightbox-taxon" className="btn btn-outline-light btn-sm mr-2" href="#">Species Sightings</a>
-                  <a id="bw-lightbox-trip" className="btn btn-outline-light btn-sm mr-2" href="#">Trip Report</a>
+                  <a id="bw-lightbox-taxon" className="btn btn-outline-secondary btn-sm mr-2" href="#">Species Sightings</a>
+                  <a id="bw-lightbox-trip" className="btn btn-outline-secondary btn-sm mr-2" href="#">Trip Report</a>
                   <a id="bw-lightbox-smugmug" className="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">View on birdwalker.com ↗</a>
                 </div>
               </div>
