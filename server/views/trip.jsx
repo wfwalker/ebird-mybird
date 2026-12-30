@@ -54,7 +54,7 @@ class Trip extends BirdwalkerComponent {
       <DefaultLayout title={moment(this.props.tripDate).format('MMM DD, YYYY')} subtitle={this.props.customName} >
         <PageHeading title={moment(this.props.tripDate).format('dddd, MMM DD, YYYY')} subtitle={this.props.customName} />
 
-        {this.generateThumbnails()}
+        {this.generateThumbnails('species-location')}
 
         <PageCountedSubheading count={submissionIDs.length} noun='eBird checklist' />
 

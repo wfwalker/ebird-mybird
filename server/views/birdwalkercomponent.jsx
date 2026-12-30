@@ -54,9 +54,9 @@ class BirdwalkerComponent extends React.Component {
     }
   }
 
-  generateThumbnails() {
+  generateThumbnails(captionMode) {
     return (
-      <PhotoGallery photos={this.props.photos} />
+      <PhotoGallery photos={this.props.photos} captionMode={captionMode} />
     )
   }
 

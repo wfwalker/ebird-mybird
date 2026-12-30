@@ -33,6 +33,17 @@ const Thumbnail = (props) => {
   const thumbSrc = p['Thumbnail URL'] || p['Photo URL']
   const fullSrc = p['Photo URL'] || thumbSrc
   const hiddenClass = props.hidden ? ' bw-photo-hidden' : ''
+  const captionMode = props.captionMode || 'species-date'
+
+  let captionTitle = commonName
+  let captionMeta = formattedDate
+  if (captionMode === 'location-date') {
+    captionTitle = p.Location || formattedDate
+    captionMeta = p.Location ? formattedDate : ''
+  } else if (captionMode === 'species-location') {
+    captionTitle = commonName
+    captionMeta = p.Location || ''
+  }
 
   return (
     <button
@@ -55,10 +66,12 @@ const Thumbnail = (props) => {
         loading='lazy'
         decoding='async'
       />
-      <span className='bw-photo-caption'>
-        <span className='bw-photo-title'>{commonName}</span>
-        {formattedDate && <span className='bw-photo-meta'>{formattedDate}</span>}
-      </span>
+      {(captionTitle || captionMeta) && (
+        <span className='bw-photo-caption'>
+          {captionTitle && <span className='bw-photo-title'>{captionTitle}</span>}
+          {captionMeta && <span className='bw-photo-meta'>{captionMeta}</span>}
+        </span>
+      )}
     </button>
   )
 }
@@ -100,7 +113,12 @@ const PhotoGallery = (props) => {
       </div>
       <div className='bw-gallery-grid' data-bw-gallery='1'>
         {photos.map((p, i) => (
-          <Thumbnail key={p.id !== undefined ? p.id : i} photo={p} hidden={i >= initialLimit} />
+          <Thumbnail
+            key={p.id !== undefined ? p.id : i}
+            photo={p}
+            hidden={i >= initialLimit}
+            captionMode={props.captionMode}
+          />
         ))}
       </div>
       {hasMore && (

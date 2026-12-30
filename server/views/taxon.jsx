@@ -35,7 +35,7 @@ class Taxon extends BirdwalkerComponent {
 
         {(this.props.category != 'species') && <CategoryExplainer category={this.props.category} />}
 
-        {this.generateThumbnails()}
+        {this.generateThumbnails('location-date')}
 
         {this.generateDatesandMapRow(this.props.sightingList)}
 
