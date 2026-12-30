@@ -64,10 +64,30 @@ const Thumbnail = (props) => {
 }
 
 const PhotoGallery = (props) => {
-  const photos = props.photos || []
-  if (photos.length === 0) {
+  const rawPhotos = props.photos || []
+  if (rawPhotos.length === 0) {
     return null
   }
+
+  // Deduplicate photos that carry multiple species tags so the same image never appears twice in one grid
+  const seenByKey = {}
+  const photos = []
+  for (let i = 0; i < rawPhotos.length; i++) {
+    const p = rawPhotos[i]
+    const key = p.ImageKey || p['Thumbnail URL'] || p['Photo URL'] || String(p.id)
+    if (seenByKey[key]) {
+      const existing = seenByKey[key]
+      const existingNames = existing['Common Name'].split(' & ')
+      if (p['Common Name'] && existingNames.indexOf(p['Common Name']) < 0) {
+        existing['Common Name'] = existing['Common Name'] + ' & ' + p['Common Name']
+      }
+    } else {
+      const copy = Object.assign({}, p)
+      seenByKey[key] = copy
+      photos.push(copy)
+    }
+  }
+
   const initialLimit = props.initialLimit || 24
   const hasMore = photos.length > initialLimit
 
