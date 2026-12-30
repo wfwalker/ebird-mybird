@@ -51,9 +51,9 @@ class Application {
     ))
 
     let matchingPhotos = this.allPhotos.filter((p) => (
-      (p['Common Name'].toLowerCase().indexOf(lowerCaseQuery) >= 0) ||
-      (p['Scientific Name'].toLowerCase().indexOf(lowerCaseQuery) >= 0) ||
-      (p['Location'].toLowerCase().indexOf(lowerCaseQuery) >= 0)
+      (p['Common Name'] && p['Common Name'].toLowerCase().indexOf(lowerCaseQuery) >= 0) ||
+      (p['Scientific Name'] && p['Scientific Name'].toLowerCase().indexOf(lowerCaseQuery) >= 0) ||
+      (p['Location'] && p['Location'].toLowerCase().indexOf(lowerCaseQuery) >= 0)
     ))
 
     console.log('matching photos', lowerCaseQuery, matchingPhotos.length)
@@ -156,7 +156,7 @@ class Application {
 
     return {
       name: req.params.family_name,
-      photos: familySightingList.getLatestPhotos(20),
+      photos: familySightingList.getLatestPhotos(),
       sightingList: familySightingList,
       taxons: familySightingList.commonNames,
       customDayNames: SightingList.getCustomDayNames()
@@ -172,8 +172,10 @@ class Application {
     let tmp = this.allSightings.filter((s) => (s['State/Province'] === req.params.state_name) && (s['County'] === req.params.county_name) && (s['Location'] === req.params.location_name))
     tmp.sort(SightingList.taxonomicSortComparator)
 
-    // TODO: wrong, doesn't handle duplication location names
-    let photos = this.allPhotos.filter(function (p) { return p.Location === req.params.location_name })
+    const targetLocationLower = (req.params.location_name || '').toLowerCase()
+    let photos = this.allPhotos.filter(function (p) {
+      return p.Location && p.Location.toLowerCase() === targetLocationLower
+    })
 
     let locationSightingList = new SightingList(tmp, photos)
 
@@ -183,7 +185,7 @@ class Application {
       name: req.params.location_name,
       county: req.params.county_name,
       state: req.params.state_name,
-      photos: locationSightingList.getLatestPhotos(20),
+      photos: locationSightingList.getLatestPhotos(),
       sightingList: locationSightingList,
       locationInfo: SightingList.getLocationInfo().filter(l => l.locName == req.params.location_name),
       customDayNames: SightingList.getCustomDayNames()
@@ -201,14 +203,14 @@ class Application {
 
     let countySightingList = new SightingList(tmp)
     // TODO: can't compute photos before creating list
-    let countyLocations = countySightingList.getUniqueValues('Location')
-    countySightingList.photos = this.allPhotos.filter((p) => (countyLocations.indexOf(p.Location) >= 0))
+    let countyLocations = countySightingList.getUniqueValues('Location').filter(Boolean).map(l => l.toLowerCase())
+    countySightingList.photos = this.allPhotos.filter((p) => (p.Location && countyLocations.indexOf(p.Location.toLowerCase()) >= 0))
 
     logger.debug('/county/', req.params.county_name, countySightingList.length())
 
     return {
       name: req.params.county_name,
-      photos: countySightingList.getLatestPhotos(20),
+      photos: countySightingList.getLatestPhotos(),
       State: countySightingList.rows[0]['State/Province'],
       Region: countySightingList.rows[0]['Region'],
       Country: countySightingList.rows[0]['Country'],
@@ -224,14 +226,14 @@ class Application {
 
     let stateSightingList = new SightingList(tmp)
     // TODO: can't compute photos before creating list
-    let stateLocations = stateSightingList.getUniqueValues('Location')
-    stateSightingList.photos = this.allPhotos.filter(function (p) { return stateLocations.indexOf(p.Location) >= 0 })
+    let stateLocations = stateSightingList.getUniqueValues('Location').filter(Boolean).map(l => l.toLowerCase())
+    stateSightingList.photos = this.allPhotos.filter(function (p) { return p.Location && stateLocations.indexOf(p.Location.toLowerCase()) >= 0 })
 
     logger.debug('/state/', req.params.state_name, stateSightingList.length())
 
     return {
       name: req.params.state_name,
-      photos: stateSightingList.getLatestPhotos(20),
+      photos: stateSightingList.getLatestPhotos(),
       State: stateSightingList.rows[0]['State/Province'],
       Country: stateSightingList.rows[0]['Country'],
       sightingList: stateSightingList,
@@ -253,7 +255,7 @@ class Application {
 
     return {
       tripDate: tripSightingList.rows[0].DateObject,
-      photos: tripSightingList.photos,
+      photos: tripSightingList.getLatestPhotos(),
       customName: tripSightingList.rows[0].customDayName,
       submissionIDToSighting: tripSightingList.mapSubmissionIDToSighting(),
       comments: tripSightingList.getUniqueValues('Checklist Comments'),
@@ -270,7 +272,7 @@ class Application {
 
     return {
       year: req.params.year,
-      photos: yearSightingList.photos,
+      photos: yearSightingList.getLatestPhotos(),
       sightingList: yearSightingList
     }
   }
@@ -298,9 +300,14 @@ class Application {
     return {
       year: req.params.year,
       month: req.params.month,
-      photos: yearAndMonthSightingList.getLatestPhotos(20),
+      photos: yearAndMonthSightingList.getLatestPhotos(),
       sightingList: yearAndMonthSightingList
     }
+  }
+
+  isWithinDayOfYearWindow (dayA, dayB, windowDays = 5) {
+    const diff = Math.abs(dayA - dayB)
+    return diff <= windowDays || (365 - diff) <= windowDays
   }
 
   dataForPhotosDayOfYearTemplate (req) {
@@ -308,12 +315,13 @@ class Application {
 
     let photosThisWeek = this.allPhotos.filter((p) => {
       let photoDayOfYear = moment(p.DateObject).dayOfYear()
-      return ((currentDayOfYear - 5) < photoDayOfYear) && (photoDayOfYear < (currentDayOfYear + 5))
+      return this.isWithinDayOfYearWindow(currentDayOfYear, photoDayOfYear, 5)
     })
+    photosThisWeek.sort((a, b) => b.DateObject - a.DateObject)
 
-    let sightingsThisWeek = this.allSightings.filter((s) =>  {
+    let sightingsThisWeek = this.allSightings.filter((s) => {
       let sightingDayOfYear = moment(s['DateObject']).dayOfYear()
-      return ((currentDayOfYear - 5) < sightingDayOfYear) && (sightingDayOfYear < (currentDayOfYear + 5))
+      return this.isWithinDayOfYearWindow(currentDayOfYear, sightingDayOfYear, 5)
     })
     let sightingsThisWeekList = new SightingList(sightingsThisWeek)
 
@@ -324,8 +332,8 @@ class Application {
       photos: photosThisWeek,
       sightingList: sightingsThisWeekList,
       currentDayOfYear: currentDayOfYear,
-      startDayOfYear: moment().startOf('year').add(currentDayOfYear, 'days').subtract(5, 'days').format('MMMM Do'),
-      endDayOfYear: moment().startOf('year').add(currentDayOfYear, 'days').add(5, 'days').format('MMMM Do')
+      startDayOfYear: moment().startOf('year').add(currentDayOfYear - 1, 'days').subtract(5, 'days').format('MMMM Do'),
+      endDayOfYear: moment().startOf('year').add(currentDayOfYear - 1, 'days').add(5, 'days').format('MMMM Do')
     }
   }
 
@@ -333,8 +341,9 @@ class Application {
     let currentDayOfYear = moment().dayOfYear()
     let photosThisWeek = this.allPhotos.filter((p) => {
       let photoDayOfYear = moment(p.DateObject).dayOfYear()
-      return ((currentDayOfYear - 5) < photoDayOfYear) && (photoDayOfYear < (currentDayOfYear + 5))
+      return this.isWithinDayOfYearWindow(currentDayOfYear, photoDayOfYear, 5)
     })
+    photosThisWeek.sort((a, b) => b.DateObject - a.DateObject)
 
     let commonNamesByFamily = {}
     let photosByFamily = {}

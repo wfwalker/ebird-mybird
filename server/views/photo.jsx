@@ -13,9 +13,16 @@ class Photo extends BirdwalkerComponent {
 		return (
 			<DefaultLayout title={this.props['Common Name']}>
 				<PageHeading title={this.props['Common Name']} subtitle={this.props['Scientific Name']} />
-				<div>{this.props.Location}, {moment(this.props.DateObject).format('MMMM, DD, YYYY')}</div>
+				<div className='mb-3'>
+					{this.props.Location}{this.props.Location ? ', ' : ''}{moment(this.props.DateObject).format('MMMM DD, YYYY')}
+					{this.props.WebUri && (
+						<a className='btn btn-outline-primary btn-sm ml-3' href={this.props.WebUri} target='_blank' rel='noopener noreferrer'>
+							View on birdwalker.com ↗
+						</a>
+					)}
+				</div>
 
-				<img className='framed' src={this.props['Photo URL']} />
+				<img className='img-fluid rounded shadow-sm' src={this.props['Photo URL']} alt={this.props['Common Name']} />
 			</DefaultLayout>
 		)
 	}

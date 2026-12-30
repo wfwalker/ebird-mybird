@@ -22,8 +22,79 @@ const LinkToState = (props) => {
 }
 
 const Thumbnail = (props) => {
+  const p = props.photo
+  const commonName = p['Common Name'] || 'Bird photo'
+  const sciName = p['Scientific Name'] || ''
+  const dateStr = p.Date || ''
+  const formattedDate = p.DateObject ? moment(p.DateObject).format('MMM D, YYYY') : dateStr
+  const encodedCommonName = encodeURIComponent(commonName)
+  const taxonUrl = '/taxon/' + encodedCommonName
+  const tripUrl = dateStr ? '/trip/' + dateStr : ''
+  const thumbSrc = p['Thumbnail URL'] || p['Photo URL']
+  const fullSrc = p['Photo URL'] || thumbSrc
+  const hiddenClass = props.hidden ? ' bw-photo-hidden' : ''
+
   return (
-    <a href={'/photo/' + props.photo.id}><img alt={props.photo['Common Name']} src={props.photo['Photo URL']} /></a>
+    <button
+      type='button'
+      className={'bw-photo-card' + hiddenClass}
+      data-bw-photo-card='1'
+      data-photo-url={fullSrc}
+      data-common-name={commonName}
+      data-sci-name={sciName}
+      data-date={formattedDate}
+      data-location={p.Location || ''}
+      data-web-uri={p.WebUri || ''}
+      data-taxon-url={taxonUrl}
+      data-trip-url={tripUrl}
+      aria-label={'View ' + commonName + (formattedDate ? ' (' + formattedDate + ')' : '')}
+    >
+      <img
+        src={thumbSrc}
+        alt={commonName}
+        loading='lazy'
+        decoding='async'
+      />
+      <span className='bw-photo-caption'>
+        <span className='bw-photo-title'>{commonName}</span>
+        {formattedDate && <span className='bw-photo-meta'>{formattedDate}</span>}
+      </span>
+    </button>
+  )
+}
+
+const PhotoGallery = (props) => {
+  const photos = props.photos || []
+  if (photos.length === 0) {
+    return null
+  }
+  const initialLimit = props.initialLimit || 24
+  const hasMore = photos.length > initialLimit
+
+  return (
+    <section className='bw-gallery-section my-4' aria-label='Photo gallery'>
+      <div className='bw-gallery-header'>
+        <span className='bw-gallery-count'>
+          {photos.length === 1 ? '1 photo' : photos.length + ' photos'}
+        </span>
+      </div>
+      <div className='bw-gallery-grid' data-bw-gallery='1'>
+        {photos.map((p, i) => (
+          <Thumbnail key={p.id !== undefined ? p.id : i} photo={p} hidden={i >= initialLimit} />
+        ))}
+      </div>
+      {hasMore && (
+        <div className='mt-3 text-center'>
+          <button
+            type='button'
+            className='btn btn-outline-secondary btn-sm'
+            data-bw-show-all='1'
+          >
+            Show all {photos.length} photos
+          </button>
+        </div>
+      )}
+    </section>
   )
 }
 
@@ -43,22 +114,53 @@ const TripLink = (props) => {
 }
 
 const MonthGraph = (props) => {
-  let chartURL = new URL('https://chart.googleapis.com/chart')
-  chartURL.searchParams.append('chxt', 'x,y')
-  chartURL.searchParams.append('cht', 'bvs')
-  let counts = props.byMonth.map(d => d.length)
-  let maxCount = Math.max.apply(null, counts)
-  chartURL.searchParams.append('chd', 't:' + counts.join(','))
-  chartURL.searchParams.append('chds', '0,' + maxCount)
-  chartURL.searchParams.append('chxl', '0:|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec')
-  chartURL.searchParams.append('chxt', 'x,y')
-  chartURL.searchParams.append('chxr', '1,0,' + maxCount)
-  chartURL.searchParams.append('chbh', 'r,0,0')
-  chartURL.searchParams.append('chco', '76A4FB')
-  chartURL.searchParams.append('chls', '2.0')
-  chartURL.searchParams.append('chs', '480x270')
+  const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const counts = props.byMonth.map(d => d.length)
+  const maxCount = Math.max(1, Math.max.apply(null, counts))
+  const width = 520
+  const height = 220
+  const padLeft = 14
+  const padRight = 14
+  const padTop = 24
+  const padBottom = 28
+  const plotW = width - padLeft - padRight
+  const plotH = height - padTop - padBottom
+  const step = plotW / labels.length
+  const barW = Math.floor(step * 0.65)
+  const total = counts.reduce((a, b) => a + b, 0)
 
-  return (<img className='img-responsive' src={chartURL.toString()} />)
+  return (
+    <svg
+      className='bw-month-chart'
+      viewBox={'0 0 ' + width + ' ' + height}
+      role='img'
+      aria-label={'Monthly sightings chart (' + total + ' total sightings)'}
+    >
+      <line x1={padLeft} y1={padTop + plotH} x2={width - padRight} y2={padTop + plotH} stroke='#dee2e6' strokeWidth='1' />
+      {counts.map((c, idx) => {
+        const barH = c > 0 ? Math.max(2, Math.round((c / maxCount) * plotH)) : 0
+        const x = padLeft + idx * step + (step - barW) / 2
+        const y = padTop + plotH - barH
+        return (
+          <g key={labels[idx]}>
+            {barH > 0 && (
+              <rect x={x} y={y} width={barW} height={barH} rx='3' fill='#4c8bf5'>
+                <title>{labels[idx] + ': ' + c + ' sightings'}</title>
+              </rect>
+            )}
+            {c > 0 && (
+              <text x={x + barW / 2} y={y - 5} textAnchor='middle' fontSize='11' fill='#495057'>
+                {c}
+              </text>
+            )}
+            <text x={x + barW / 2} y={padTop + plotH + 16} textAnchor='middle' fontSize='11' fill='#6c757d'>
+              {labels[idx]}
+            </text>
+          </g>
+        )
+      })}
+    </svg>
+  )
 }
 
-export { LinkToFamily, LinkToState, LinkToCounty, Thumbnail, TripLink, TaxonLink, MonthGraph }
+export { LinkToFamily, LinkToState, LinkToCounty, Thumbnail, PhotoGallery, TripLink, TaxonLink, MonthGraph }

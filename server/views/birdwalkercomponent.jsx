@@ -1,7 +1,7 @@
 var React = require('react');
 var iso3166 = require('iso-3166-2')
 import LocationMap from './locationmap.jsx'
-import { LinkToFamily, Thumbnail, TripLink, TaxonLink, MonthGraph } from './utilities.jsx'
+import { LinkToFamily, PhotoGallery, Thumbnail, TripLink, TaxonLink, MonthGraph } from './utilities.jsx'
 import PageCountedSubheading from './pagecountedsubheading.jsx'
 
 class BirdwalkerComponent extends React.Component {
@@ -55,11 +55,9 @@ class BirdwalkerComponent extends React.Component {
   }
 
   generateThumbnails() {
-		return (
-	    <div className='mygallery'>
-        {this.props.photos.map(p => (<Thumbnail key={p.id} photo={p} />))}
-	    </div>
-		)  	
+    return (
+      <PhotoGallery photos={this.props.photos} />
+    )
   }
 
   generateGoogleMap(inData) {

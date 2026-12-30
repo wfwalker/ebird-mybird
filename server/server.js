@@ -81,11 +81,6 @@ app.get('/family/:family_name', function (req, resp, next) {
   resp.render('family', gApplication.dataForFamilyTemplate(req))
 })
 
-app.get('/family-iframe/:family_name', function (req, resp, next) {
-  logger.debug('/family-iframe/', req.params.family_name)
-  resp.render('family-iframe', gApplication.dataForFamilyTemplate(req))
-})
-
 app.get('/taxons', function (req, resp, next) {
   logger.debug('/taxons')
   resp.render('taxons', gApplication.dataForTaxonsTemplate())

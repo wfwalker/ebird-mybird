@@ -214,45 +214,22 @@ class SightingList {
     for (let index = 0; index < tmpPhotos.length; index++) {
       let photo = tmpPhotos[index]
 
-      // set unique index TODO: something better!
+      // set unique index
       photo.id = index
-      if (photo['Filename'] == '2003-01-01-belkin.jpg') {
-        logger.error('FOUND ' + photo.id)
+
+      // Parse the date (YYYY-MM-DD) safely in local time
+      photo['DateObject'] = convertDate(photo['Date'])
+
+      // Ensure both Photo URL and Thumbnail URL are populated from SmugMug metadata
+      if (!photo['Photo URL'] && photo['Thumbnail URL']) {
+        photo['Photo URL'] = photo['Thumbnail URL']
       }
-
-      // Parse the date
-      let pieces = photo['Date'].split('-')
-
-      // order the pieces in a sensible way
-      let fixedDateString = [pieces[0], '/', pieces[1], '/', pieces[2]].join('')
-
-      // create and save the new dat
-      let newDate = new Date(fixedDateString)
-      photo['DateObject'] = newDate
-
-      // THUMBNAIL URL's:
-
-      // https://s3.amazonaws.com/birdwalker/thumb
-      // https://storage.googleapis.com/ebird-mybird.appspot.com/thumb/
-      // http://res.cloudinary.com/birdwalker/c_limit,h_300,w_300/photo/
-
-      // TODO: allow environment variable override
-
-      const photoURLPrefix = 'https://s3.amazonaws.com/birdwalker/photo/'
-      const thumbURLPrefix = 'https://s3.amazonaws.com/birdwalker/thumb/'
-
-      // PHOTO URL's:
-
-      // https://s3.amazonaws.com/birdwalker/photo/
-      // https://storage.googleapis.com/ebird-mybird.appspot.com/photo/
-      // http://res.cloudinary.com/birdwalker/photo/
-
-      // add Photo URL and Thumbnail URL
-      photo['Photo URL'] = photoURLPrefix + photo['Filename']
-      photo['Thumbnail URL'] = thumbURLPrefix + photo['Filename']
+      if (!photo['Thumbnail URL'] && photo['Photo URL']) {
+        photo['Thumbnail URL'] = photo['Photo URL']
+      }
     }
 
-    return tmpPhotos.filter((p) => (! p.Retired))
+    return tmpPhotos.filter((p) => (!p.Retired && p['Photo URL']))
   }
 
   static getCustomDayNames () {
@@ -610,22 +587,16 @@ class SightingList {
     return Object.keys(earliestRowByCommonName).map(k => earliestRowByCommonName[k])
   }
 
-  // Return as many as possible recent photos from the list, up to the supplied limit
-  // for uses see application.js
+  // Return recent photos sorted newest-first, up to the supplied limit
   getLatestPhotos (inPhotoCount) {
-    if (this.photos.length <= inPhotoCount) {
-      // if the limit exceeds the available photos, return all of them.
-      return this.photos
-    } else {
-      // sort the photos into date order and return up to the supplied limit
-      // NOTE: assumes you have read the photos and added DatObject field to them.
-      // see server.js code for reading photos.json
-      this.photos.sort(function (a, b) {
-        return a.DateObject < b.DateObject
-      })
+    const sorted = this.photos.slice().sort(function (a, b) {
+      return b.DateObject - a.DateObject
+    })
 
-      return this.photos.slice(0, inPhotoCount)
+    if (!inPhotoCount || sorted.length <= inPhotoCount) {
+      return sorted
     }
+    return sorted.slice(0, inPhotoCount)
   }
 }
 

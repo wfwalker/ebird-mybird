@@ -22,7 +22,6 @@ class DefaultLayout extends React.Component {
         <link rel="shortcut icon" href="/images/ebird-favicon.ico" />
         
         <link rel="stylesheet" type="text/css" media="screen" href="/styles/app.css"></link>
-        <link rel="stylesheet" type="text/css" media="screen" href="/styles/justifiedGallery.min.css"></link>
 
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" crossorigin="anonymous"></link>
 
@@ -30,7 +29,6 @@ class DefaultLayout extends React.Component {
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
 
-        <script type='text/javascript' src='/scripts/jquery.justifiedGallery.min.js'></script>
         <script type='text/javascript' src="https://www.googletagmanager.com/gtag/js?id=UA-717974-5"></script>
         <script type='text/javascript' src='/scripts/my-gtag.js'></script>
         <script type='text/javascript' src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js" crossorigin="anonymous"></script>
@@ -91,6 +89,33 @@ class DefaultLayout extends React.Component {
               For more info, please contact <a className='black' href="mailto:wfwalkerphoto@gmail.com">wfwalkerphoto@gmail.com</a>
             </div>
           </footer>
+
+          <dialog id="photo-lightbox" className="bw-lightbox" closedby="any" aria-labelledby="bw-lightbox-title">
+            <div className="bw-lightbox-inner">
+              <div className="bw-lightbox-topbar">
+                <div>
+                  <h1 id="bw-lightbox-title" className="bw-lightbox-title"></h1>
+                  <div id="bw-lightbox-subtitle" className="bw-lightbox-subtitle"></div>
+                </div>
+                <form method="dialog">
+                  <button type="submit" className="bw-lightbox-close" aria-label="Close lightbox">&times;</button>
+                </form>
+              </div>
+              <div className="bw-lightbox-stage">
+                <button type="button" id="bw-lightbox-prev" className="bw-lightbox-nav bw-lightbox-prev" aria-label="Previous photo">&#8249;</button>
+                <img id="bw-lightbox-img" src="" alt="" />
+                <button type="button" id="bw-lightbox-next" className="bw-lightbox-nav bw-lightbox-next" aria-label="Next photo">&#8250;</button>
+              </div>
+              <div className="bw-lightbox-footer">
+                <div id="bw-lightbox-meta" className="bw-lightbox-meta"></div>
+                <div className="bw-lightbox-links">
+                  <a id="bw-lightbox-taxon" className="btn btn-outline-light btn-sm mr-2" href="#">Species Sightings</a>
+                  <a id="bw-lightbox-trip" className="btn btn-outline-light btn-sm mr-2" href="#">Trip Report</a>
+                  <a id="bw-lightbox-smugmug" className="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">View on birdwalker.com ↗</a>
+                </div>
+              </div>
+            </div>
+          </dialog>
         </body>
       </html>
     )

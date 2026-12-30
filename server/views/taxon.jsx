@@ -4,8 +4,6 @@ import BirdwalkerComponent from './birdwalkercomponent.jsx'
 import PageHeading from './pageheading.jsx'
 import { LinkToFamily } from './utilities.jsx'
 
-var moment = require('moment')
-
 const humanReadableCategories = {
   'spuh': 'Genus-only ID',
   'slash': 'Species-pair ID',
@@ -33,7 +31,7 @@ class Taxon extends BirdwalkerComponent {
       <DefaultLayout title={this.props.name} subtitle={this.props.scientificName}>
         <PageHeading title={this.props.name} subtitle={this.props.scientificName} />
 
-        <p><LinkToFamily family={this.props.family_name} /></p>
+        <div><LinkToFamily family={this.props.family_name} /></div>
 
         {(this.props.category != 'species') && <CategoryExplainer category={this.props.category} />}
 
